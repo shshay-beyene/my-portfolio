@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shshay Beyene | Contact</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="skills.html">Skills</a></li>
+          <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <section class="section">
+      <div class="container contact-wrapper">
+        <div class="contact-info">
+          <p class="eyebrow">Get In Touch</p>
+          <h1 class="page-title">Let's Connect</h1>
+          <p>
+            Interested in collaborating on a software project, internship, or web build?
+            Send a message or reach out through any of the platforms below.
+          </p>
+          <div class="contact-links">
+            <a href="mailto:your.email@example.com" class="btn btn-primary">Email Me</a>
+            <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub</a>
+            <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn</a>
+          </div>
+        </div>
+
+        <form class="contact-form" action="mailto:your.email@example.com" method="post" enctype="text/plain">
+          <h2>Quick Message</h2>
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Your Name" required />
+
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required />
+
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4" placeholder="Write your message..." required></textarea>
+
+          <button type="submit" class="btn btn-primary">Send Message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Shshay Beyene. Built with pure HTML &amp; CSS.</p>
+    </div>
+  </footer>
+</body>
+</html>
