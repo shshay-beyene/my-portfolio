@@ -5,11 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Shshay Beyene | Skills</title>
   <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
 </head>
 <body>
   <header class="site-header">
     <div class="container nav-wrapper">
-      
+      <a href="index.html" class="logo">Shshay<span>.dev</span></a>
+      <button class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        &#9776;
+      </button>
       <nav aria-label="Primary Navigation">
         <ul class="nav-links">
           <li><a href="index.html">Home</a></li>
@@ -36,7 +40,7 @@
           </div>
           <div class="skill-box">
             <h2>Frontend &amp; UI</h2>
-            <p>Semantic HTML, Responsive CSS Grid &amp; Flexbox, JavaFX, UI Layout</p>
+            <p>Semantic HTML, Responsive CSS Grid &amp; Flexbox, DOM Scripting, JavaFX</p>
           </div>
           <div class="skill-box">
             <h2>Engineering &amp; Modeling</h2>
@@ -51,9 +55,11 @@
     </section>
   </main>
 
+  <button id="scrollTopBtn" class="scroll-top-btn" aria-label="Back to top">&uarr;</button>
+
   <footer class="site-footer">
     <div class="container">
-      <p>&copy; 2026 Shshay Beyene. Built with pure HTML &amp; CSS.</p>
+      <p>&copy; <span id="currentYear">2026</span> Shshay Beyene. Built with HTML, CSS &amp; JavaScript.</p>
     </div>
   </footer>
 </body>

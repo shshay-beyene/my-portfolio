@@ -5,10 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Shshay Beyene | Projects</title>
   <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
 </head>
 <body>
   <header class="site-header">
     <div class="container nav-wrapper">
+      <a href="index.html" class="logo">Shshay<span>.dev</span></a>
+      <button class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        &#9776;
+      </button>
       <nav aria-label="Primary Navigation">
         <ul class="nav-links">
           <li><a href="index.html">Home</a></li>
@@ -28,8 +33,16 @@
         <h1 class="page-title">Featured Projects</h1>
         <p class="section-subtitle">Selected software and web systems I have designed and built.</p>
 
+        <!-- Category Filter Buttons -->
+        <div class="filter-bar" role="group" aria-label="Filter projects by category">
+          <button type="button" class="filter-btn active" data-filter="all">All Projects</button>
+          <button type="button" class="filter-btn" data-filter="desktop">Desktop App</button>
+          <button type="button" class="filter-btn" data-filter="architecture">System Design</button>
+          <button type="button" class="filter-btn" data-filter="web">Web</button>
+        </div>
+
         <div class="projects-grid">
-          <article class="project-card">
+          <article class="project-card" data-category="desktop">
             <img
               src="images/tracker-preview.png"
               alt="Personal Activity Tracker desktop interface preview"
@@ -47,11 +60,11 @@
               <li>File Persistence</li>
             </ul>
             <div class="project-links">
-              <a href="https://github.com/" target="_blank" rel="noopener noreferrer">Source Code &rarr;</a>
+              <a href="https://github.com/shshay-beyene/my-portfolio" target="_blank" rel="noopener noreferrer">Source Code &rarr;</a>
             </div>
           </article>
 
-          <article class="project-card">
+          <article class="project-card" data-category="architecture">
             <img
               src="images/farm-architecture.png"
               alt="Smallholder Farm Management System architecture diagram"
@@ -69,11 +82,11 @@
               <li>Software Architecture</li>
             </ul>
             <div class="project-links">
-              <a href="https://github.com/" target="_blank" rel="noopener noreferrer">Documentation &rarr;</a>
+              <a href="https://github.com/shshay-beyene/my-portfolio" target="_blank" rel="noopener noreferrer">Documentation &rarr;</a>
             </div>
           </article>
 
-          <article class="project-card">
+          <article class="project-card" data-category="web">
             <img
               src="images/portal-preview.png"
               alt="Academic Portal multi-page website preview"
@@ -91,7 +104,7 @@
               <li>Responsive UI</li>
             </ul>
             <div class="project-links">
-              <a href="https://github.com/" target="_blank" rel="noopener noreferrer">Source Code &rarr;</a>
+              <a href="https://github.com/shshay-beyene/my-portfolio" target="_blank" rel="noopener noreferrer">Source Code &rarr;</a>
             </div>
           </article>
         </div>
@@ -99,9 +112,11 @@
     </section>
   </main>
 
+  <button id="scrollTopBtn" class="scroll-top-btn" aria-label="Back to top">&uarr;</button>
+
   <footer class="site-footer">
     <div class="container">
-      <p>&copy; 2026 Shshay Beyene. Built with pure HTML &amp; CSS.</p>
+      <p>&copy; <span id="currentYear">2026</span> Shshay Beyene. Built with HTML, CSS &amp; JavaScript.</p>
     </div>
   </footer>
 </body>

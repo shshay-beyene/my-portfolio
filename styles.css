@@ -10,7 +10,7 @@
   --header-text: #f8fafc;      /* Light text for dark header */
   --header-muted: #cbd5e1;     /* Muted nav links on dark header */
   --footer-text: #cbd5e1;      /* Light text for dark footer */
-  --accent: #0284c7;           /* High-contrast sky/blue accent on white */
+  --accent: #0284c7;           /* High-contrast accent on white */
   --accent-hover: #0369a1;
   --accent-dark-bg: #38bdf8;   /* Bright accent for dark header/footer */
   --border-color: #e2e8f0;
@@ -69,6 +69,7 @@ img {
   background-color: var(--bg-header);
   color: var(--header-text);
   border-bottom: 1px solid #1e162b;
+  position: relative;
 }
 
 .nav-wrapper {
@@ -88,6 +89,18 @@ img {
 
 .logo span {
   color: var(--accent-dark-bg);
+}
+
+.menu-toggle {
+  display: none;
+  background: transparent;
+  border: 1px solid #2e2340;
+  color: var(--header-text);
+  font-size: 1.35rem;
+  line-height: 1;
+  padding: 0.35rem 0.65rem;
+  border-radius: 6px;
+  cursor: pointer;
 }
 
 .nav-links {
@@ -136,7 +149,7 @@ img {
 
 .section-subtitle {
   color: var(--text-muted);
-  margin-bottom: 2.25rem;
+  margin-bottom: 1.75rem;
 }
 
 /* ========== Hero (Home Page) ========== */
@@ -278,7 +291,33 @@ img {
   border-bottom: none;
 }
 
-/* ========== Projects Page ========== */
+/* ========== Projects Page & Filters ========== */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 2rem;
+}
+
+.filter-btn {
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background-color: var(--bg-body);
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -294,6 +333,10 @@ img {
   flex-direction: column;
   box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
   transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.project-card.is-hidden {
+  display: none;
 }
 
 .project-card:hover {
@@ -420,6 +463,17 @@ img {
   margin-bottom: 0.25rem;
 }
 
+.label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.char-count {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
 .contact-form label {
   font-size: 0.9rem;
   font-weight: 500;
@@ -449,6 +503,48 @@ img {
   align-self: flex-start;
 }
 
+.form-feedback {
+  font-size: 0.9rem;
+  font-weight: 500;
+  min-height: 1.25rem;
+}
+
+.form-feedback.error {
+  color: #dc2626;
+}
+
+.form-feedback.success {
+  color: #15803d;
+}
+
+/* ========== Scroll-to-Top Button ========== */
+.scroll-top-btn {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 4.25rem;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  background-color: var(--bg-header);
+  color: var(--header-text);
+  font-size: 1.15rem;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.2);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.scroll-top-btn.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.scroll-top-btn:hover {
+  transform: translateY(-2px);
+}
+
 /* ========== Footer ========== */
 .site-footer {
   background-color: var(--bg-footer);
@@ -461,6 +557,27 @@ img {
 
 /* ========== Responsive ========== */
 @media (max-width: 768px) {
+  .menu-toggle {
+    display: inline-block;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: var(--bg-header);
+    padding: 1rem 4%;
+    border-bottom: 1px solid #1e162b;
+    z-index: 50;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
   .hero-grid,
   .about-grid,
   .contact-wrapper {

@@ -5,11 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Shshay Beyene | Contact</title>
   <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
 </head>
 <body>
   <header class="site-header">
     <div class="container nav-wrapper">
-      
+      <a href="index.html" class="logo">Shshay<span>.dev</span></a>
+      <button class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        &#9776;
+      </button>
       <nav aria-label="Primary Navigation">
         <ul class="nav-links">
           <li><a href="index.html">Home</a></li>
@@ -39,26 +43,40 @@
           </div>
         </div>
 
-        <form class="contact-form" action="mailto:your.email@example.com" method="post" enctype="text/plain">
+        <form id="contactForm" class="contact-form" data-recipient="your.email@example.com" novalidate>
           <h2>Quick Message</h2>
+
           <label for="name">Name</label>
           <input type="text" id="name" name="name" placeholder="Your Name" required />
 
           <label for="email">Email</label>
           <input type="email" id="email" name="email" placeholder="you@example.com" required />
 
-          <label for="message">Message</label>
-          <textarea id="message" name="message" rows="4" placeholder="Write your message..." required></textarea>
+          <div class="label-row">
+            <label for="message">Message</label>
+            <span id="charCount" class="char-count">0 / 500</span>
+          </div>
+          <textarea
+            id="message"
+            name="message"
+            rows="4"
+            maxlength="500"
+            placeholder="Write your message..."
+            required
+          ></textarea>
 
           <button type="submit" class="btn btn-primary">Send Message</button>
+          <p id="formFeedback" class="form-feedback" role="status" aria-live="polite"></p>
         </form>
       </div>
     </section>
   </main>
 
+  <button id="scrollTopBtn" class="scroll-top-btn" aria-label="Back to top">&uarr;</button>
+
   <footer class="site-footer">
     <div class="container">
-      <p>&copy; 2026 Shshay Beyene. Built with pure HTML &amp; CSS.</p>
+      <p>&copy; <span id="currentYear">2026</span> Shshay Beyene. Built with HTML, CSS &amp; JavaScript.</p>
     </div>
   </footer>
 </body>
