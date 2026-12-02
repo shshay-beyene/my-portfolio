@@ -52,7 +52,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 5. Contact Form Validation & Character Counter (contact.html)
+  // 5. Contact Form Validation & Backend API Submission (contact.html)
   const contactForm = document.getElementById("contactForm");
   const messageInput = document.getElementById("message");
   const charCount = document.getElementById("charCount");
@@ -65,7 +65,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   if (contactForm && feedback) {
-    contactForm.addEventListener("submit", (event) => {
+    contactForm.addEventListener("submit", async (event) => {
       event.preventDefault();
 
       const name = contactForm.name.value.trim();
@@ -85,17 +85,49 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      const recipient = contactForm.dataset.recipient || "your.email@example.com";
-      const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
-      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+      const submitBtn = contactForm.querySelector('button[type="submit"]');
+      const apiUrl = contactForm.dataset.apiUrl || "http://localhost:5000/api/contact";
 
-      feedback.textContent = "Validation passed! Opening your email client...";
-      feedback.className = "form-feedback success";
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending...";
+      }
+      feedback.textContent = "Sending your message...";
+      feedback.className = "form-feedback";
 
-      window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
-      contactForm.reset();
-      if (charCount) {
-        charCount.textContent = "0 / 500";
+      try {
+        const response = await fetch(apiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, email, message }),
+        });
+
+        let data;
+        try {
+          data = await response.json();
+        } catch (err) {
+          data = null;
+        }
+
+        if (!response.ok || !data.success) {
+          feedback.textContent = data.error || "Could not send message. Please try again.";
+          feedback.className = "form-feedback error";
+        } else {
+          feedback.textContent = data.message || "Message sent successfully!";
+          feedback.className = "form-feedback success";
+          contactForm.reset();
+          if (charCount) {
+            charCount.textContent = "0 / 500";
+          }
+        }
+      } catch (err) {
+        feedback.textContent = "Cannot reach backend server. Make sure server.js is running on port 5000.";
+        feedback.className = "form-feedback error";
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Send Message";
+        }
       }
     });
   }
